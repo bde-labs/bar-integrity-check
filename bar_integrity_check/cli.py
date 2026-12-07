@@ -1,3 +1,4 @@
+import sys
 from typing import BinaryIO, Dict, List, Optional, TextIO
 from .bars import parse_bars
 from .check import INTERVALS, analyze
@@ -69,3 +70,8 @@ def main(argv: List[str], stdout: TextIO, stderr: TextIO, stdin: Optional[Binary
         return 2
     stdout.write(output)
     return code
+
+
+def main_cli() -> int:
+    """Console-script entry point: run with the process argv and standard streams."""
+    return main(sys.argv[1:], sys.stdout, sys.stderr, sys.stdin.buffer)
